@@ -1,0 +1,23 @@
+plugins {
+    id 'java'
+    id "io.freefair.aspectj.post-compile-weaving" version "5.3.3.3"
+}
+
+group = 'ru.gnidenko'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'org.aspectj:aspectjrt:1.9.6'
+    testImplementation platform('org.junit:junit-bom:5.10.0')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+}
+
+compileJava.ajc.options.compilerArgs = ["-sourceroots", sourceSets.main.java.sourceDirectories.getAsPath() ]
+
+test {
+    useJUnitPlatform()
+}
